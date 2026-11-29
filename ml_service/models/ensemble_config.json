@@ -2,26 +2,35 @@
   "triage": {
     "components": [
       "tfidf_lr",
-      "mlp"
+      "transformer"
     ],
-    "cv_accuracy": 0.59,
+    "cv_accuracy": 0.757,
     "all_cv_scores": {
       "tfidf_lr": 0.586,
       "mlp": 0.563,
-      "tfidf_lr+mlp": 0.59
+      "transformer": 0.716,
+      "tfidf_lr+mlp": 0.59,
+      "tfidf_lr+transformer": 0.757,
+      "mlp+transformer": 0.753,
+      "tfidf_lr+mlp+transformer": 0.73
     },
-    "deep_learning": "unavailable: run pip install -r requirements-dl.txt"
+    "deep_learning": "loaded sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
   },
   "assistant": {
     "components": [
-      "tfidf_lr"
+      "tfidf_lr",
+      "transformer"
     ],
-    "cv_accuracy": 0.676,
+    "cv_accuracy": 0.833,
     "all_cv_scores": {
       "tfidf_lr": 0.676,
       "mlp": 0.641,
-      "tfidf_lr+mlp": 0.647
+      "transformer": 0.786,
+      "tfidf_lr+mlp": 0.647,
+      "tfidf_lr+transformer": 0.833,
+      "mlp+transformer": 0.79,
+      "tfidf_lr+mlp+transformer": 0.773
     },
-    "deep_learning": "unavailable: run pip install -r requirements-dl.txt"
+    "deep_learning": "loaded sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
   }
 }

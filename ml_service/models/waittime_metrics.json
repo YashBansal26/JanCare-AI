@@ -1,6 +1,6 @@
 {
   "model_type": "GradientBoostingRegressor (mean) + quantile model (80th percentile)",
-  "trained_at": "2026-11-19T17:30:47+00:00",
+  "trained_at": "2026-11-20T04:10:42+00:00",
   "synthetic_rows": 30000,
   "live_rows": 0,
   "consult_mae_min": 3.89,

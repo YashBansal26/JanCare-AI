@@ -1,29 +1,33 @@
 {
-  "model_type": "Ensemble of TF-IDF + Logistic Regression + Neural network (MLP, trained from scratch)",
+  "model_type": "Ensemble of TF-IDF + Logistic Regression + Pretrained multilingual Transformer (MiniLM) + Logistic Regression",
   "selection": {
     "method": "5-fold cross-validation on training data",
     "cv_scores": {
       "tfidf_lr": 0.586,
       "mlp": 0.563,
-      "tfidf_lr+mlp": 0.59
+      "transformer": 0.716,
+      "tfidf_lr+mlp": 0.59,
+      "tfidf_lr+transformer": 0.757,
+      "mlp+transformer": 0.753,
+      "tfidf_lr+mlp+transformer": 0.73
     },
     "chosen": [
       "tfidf_lr",
-      "mlp"
+      "transformer"
     ]
   },
-  "deep_learning_status": "unavailable: run pip install -r requirements-dl.txt",
+  "deep_learning_status": "loaded sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "train_examples": 222,
   "test_set": "blind (data/triage_blind_test.csv)",
   "test_examples": 36,
-  "accuracy": 0.778,
-  "top3_accuracy": 0.944,
-  "macro_f1": 0.775,
+  "accuracy": 0.861,
+  "top3_accuracy": 0.972,
+  "macro_f1": 0.866,
   "accuracy_by_language": {
-    "english_or_hinglish": 0.733,
+    "english_or_hinglish": 0.833,
     "hindi": 1.0
   },
-  "dev_set_accuracy": 0.981,
+  "dev_set_accuracy": 0.963,
   "model_comparison": {
     "tfidf_lr": {
       "label": "TF-IDF + Logistic Regression",
@@ -33,9 +37,13 @@
       "label": "Neural network (MLP, trained from scratch)",
       "test_accuracy": 0.778
     },
-    "chosen": {
-      "label": "Ensemble of TF-IDF + Logistic Regression + Neural network (MLP, trained from scratch)",
+    "transformer": {
+      "label": "Pretrained multilingual Transformer (MiniLM) + Logistic Regression",
       "test_accuracy": 0.778
+    },
+    "chosen": {
+      "label": "Ensemble of TF-IDF + Logistic Regression + Pretrained multilingual Transformer (MiniLM) + Logistic Regression",
+      "test_accuracy": 0.861
     }
   },
   "previous_model_accuracy_note": "original JanCare model (char 2-4, original 89 phrases) on the same blind test",
@@ -50,43 +58,43 @@
   ],
   "confusion_matrix": [
     [
-      3,
-      0,
-      2,
-      0,
-      1,
-      0
-    ],
-    [
-      0,
-      4,
-      0,
-      2,
-      0,
-      0
-    ],
-    [
-      1,
-      0,
       5,
       0,
       0,
-      0
-    ],
-    [
       0,
-      0,
-      0,
-      5,
       1,
       0
     ],
     [
       0,
+      5,
       0,
+      1,
+      0,
+      0
+    ],
+    [
       0,
       0,
       6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      5,
       0
     ],
     [
@@ -105,24 +113,14 @@
       "predicted": "Orthopedics"
     },
     {
-      "text": "pulse feels fluttery and uneven",
-      "expected": "Cardiology",
-      "predicted": "General Medicine"
-    },
-    {
-      "text": "hypertension not controlled with tablets",
-      "expected": "Cardiology",
+      "text": "ghutna mudta nahi",
+      "expected": "Orthopedics",
       "predicted": "General Medicine"
     },
     {
       "text": "sudden blackouts",
       "expected": "Neurology",
-      "predicted": "Orthopedics"
-    },
-    {
-      "text": "small itchy blisters between fingers",
-      "expected": "Dermatology",
-      "predicted": "Neurology"
+      "predicted": "General Medicine"
     },
     {
       "text": "haath par lal chakatte",
@@ -133,11 +131,6 @@
       "text": "bitiya ko bukhar aur khansi",
       "expected": "Pediatrics",
       "predicted": "General Medicine"
-    },
-    {
-      "text": "need my diabetes medicines reviewed",
-      "expected": "General Medicine",
-      "predicted": "Cardiology"
     }
   ],
   "safety_layer": {

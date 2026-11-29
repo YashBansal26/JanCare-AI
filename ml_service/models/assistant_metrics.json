@@ -1,6 +1,6 @@
 {
-  "model_type": "TF-IDF + Logistic Regression",
-  "deep_learning_status": "unavailable: run pip install -r requirements-dl.txt",
+  "model_type": "Ensemble of TF-IDF + Logistic Regression + Pretrained multilingual Transformer (MiniLM) + Logistic Regression",
+  "deep_learning_status": "loaded sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "examples": 167,
   "intents": [
     "best_time",
@@ -15,11 +15,15 @@
     "timings",
     "wait_time"
   ],
-  "cross_validation_accuracy": 0.676,
+  "cross_validation_accuracy": 0.833,
   "model_comparison_cv": {
     "tfidf_lr": 0.676,
     "mlp": 0.641,
-    "tfidf_lr+mlp": 0.647
+    "transformer": 0.786,
+    "tfidf_lr+mlp": 0.647,
+    "tfidf_lr+transformer": 0.833,
+    "mlp+transformer": 0.79,
+    "tfidf_lr+mlp+transformer": 0.773
   },
   "note": "Model combination chosen by 5-fold cross-validation. Restart the AI service to use it."
 }
