@@ -21,3 +21,6 @@ backend/,
 
 # Local deploy test bundle
 .deploytest/
+
+~$*
+*.tmp
