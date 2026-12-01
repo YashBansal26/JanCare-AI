@@ -13,6 +13,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
+      - key: TZ
+        value: Asia/Kolkata   # dates (today's queue, demo data) follow Indian time
       - key: JWT_SECRET
         generateValue: true
       - key: MONGO_URI

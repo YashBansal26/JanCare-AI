@@ -24,6 +24,8 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 dotenv.config();
+// Hospital dates (today's queue, slots, demo data) follow Indian time, even on UTC servers.
+process.env.TZ = process.env.TZ || 'Asia/Kolkata';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
